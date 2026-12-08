@@ -1,0 +1,27 @@
+{
+  "project_type": "Laravel 13 REST API backend (no Blade/frontend), PHP 8.4.26, MySQL 8.0.46",
+  "language": "PHP 8.4",
+  "build_system": "Composer 2.10.3; no npm/vite needed for the backend API (Vite is in composer.json but not used by any API code). Run composer dump-autoload after adding new classes.",
+  "test_framework": "PHPUnit 12.x via php artisan test (defined in composer.json scripts.test). Tests live in backend/tests/. Currently no Feature/Unit tests exist for the custom API controllers — only the base Laravel test scaffolding.",
+  "build_command": "composer install (if vendor/ is missing); composer dump-autoload (after new classes)",
+  "test_command": "php artisan test (from backend/ directory)",
+  "verification_instructions": "1. cd to backend/. 2. php artisan config:clear && php artisan route:clear && php artisan cache:clear && composer dump-autoload. 3. php artisan route:list --path=api to verify routes. 4. php artisan migrate:status to verify no pending migrations. 5. php artisan test to run unit/feature tests. 6. php artisan serve (keep running) for manual HTTP tests via Invoke-WebRequest or curl.",
+  "snapshot_or_generated_files": null,
+  "environment_constraints": "Windows (PowerShell shell). The dev server runs on http://127.0.0.1:8000 by default (php artisan serve). Do NOT reset the database (no migrate:fresh, migrate:reset, or db:wipe). APP_ADMIN_IDS is currently empty in .env — admin endpoints will return 403 until set manually. FAST2SMS_API_KEY and RAZORPAY credentials are not set — OTPs fall back to storage/logs/laravel.log, payment endpoints return 503.",
+  "contribution_requirements": "AGENTS.md (backend/AGENTS.md) requires installing laravel/boost before any code changes: composer require laravel/boost --dev then php artisan boost:install. After boost:install, re-read AGENTS.md for updated guidelines. The existing PROJECT_PROGRESS.md at project root must be updated at the end of every task session.",
+  "key_patterns": "All controllers return {success:bool, message?:string, data?:mixed} JSON. Controllers extend App\\Http\\Controllers\\Controller (empty abstract). Exception handling in bootstrap/app.php renders consistent JSON for 401/404/422. Models use casts() method (not $casts property — Laravel 13 style). Seeders use updateOrCreate() for idempotency. Migrations use anonymous classes. AdminMiddleware registered as 'admin' alias in bootstrap/app.php. Rate limiting uses RateLimiter facade with string keys like 'otp-request:{phone}'.",
+  "relevant_files": [
+    "backend/routes/api.php",
+    "backend/app/Http/Controllers/Api/AuthController.php",
+    "backend/app/Http/Controllers/Api/PlanController.php",
+    "backend/app/Http/Controllers/Api/ProfileController.php (to create)",
+    "backend/app/Models/User.php",
+    "backend/app/Models/Plan.php",
+    "backend/database/seeders/PlanSeeder.php",
+    "backend/database/migrations/2026_10_19_101238_create_otps_table.php",
+    "backend/bootstrap/app.php",
+    "backend/AGENTS.md",
+    "PROJECT_PROGRESS.md"
+  ],
+  "directory_structure": "backend/app/Http/Controllers/Api/ — 7 controllers (Auth, Plan, Subscription, Payment, Notification, DeviceToken, Admin). backend/app/Http/Middleware/AdminMiddleware.php. backend/app/Models/ — 7 models (User, Plan, Subscription, Payment, AppNotification, DeviceToken, Otp). backend/app/Services/SmsService.php. backend/database/migrations/ — 11 migration files all ran. backend/database/seeders/ — PlanSeeder.php + DatabaseSeeder.php. backend/routes/api.php — 29 routes currently registered. backend/.env — DB configured, SMS/Razorpay/admin keys not set."
+}

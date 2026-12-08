@@ -1,0 +1,7 @@
+{
+  "task_id": "task-laravel-backend-complete",
+  "task_description": "Complete and validate the existing Laravel 13 backend: install laravel/boost, add /api/auth/send-otp alias, add GET+PUT /api/profile endpoints, correct PlanSeeder to Basic/Standard/Premium at correct prices, run migrations and seeder, test all authentication+profile+plans endpoints, and update PROJECT_PROGRESS.md.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}
